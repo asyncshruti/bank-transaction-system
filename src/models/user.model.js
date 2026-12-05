@@ -1,8 +1,6 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 
-
-
 const userSchema = new mongoose.Schema(
   {
     email: {
@@ -39,6 +37,7 @@ userSchema.pre("save", async function () {
 
   const hash = await bcrypt.hash(this.password, 10);
   this.password = hash;
+  return;
 });
 
 userSchema.methods.comparePassword = async function (password) {
